@@ -17,8 +17,20 @@ followed by e.g.:
 ```python
 # Load all the data from Bushdid et al, 2014 ("Humans Can Discriminate More than 1 Trillion Olfactory Stimuli")
 molecules = pyrfume.load_data('bushdid_2014/molecules.csv')
-mixtures = pyrfume.load_data('bushdid_2014/mixtures.csv')
+stimuli = pyrfume.load_data('bushdid_2014/stimuli.csv')
 behavior = pyrfume.load_data('bushdid_2014/behavior.csv')
+```
+
+For example, triangle test 2 has three samples. The row labeled `right` is the
+odd sample. Its nonzero molecule IDs identify the odorants, and each subject's
+`Correct` value records whether they picked that sample.
+
+```python
+trial = stimuli.loc[2]
+odd_sample = trial.loc[trial['Answer'] == 'right'].iloc[0]
+ids = odd_sample.filter(like='Molecule ')
+print(molecules.loc[ids[ids != 0], 'Odorant name'].tolist())
+print(behavior.loc[2, 'Correct'].value_counts())  # 18 correct, 8 incorrect
 ```
 or e.g.:
 
